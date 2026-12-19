@@ -1,9 +1,11 @@
-@"
 node_modules/
 .env
 .env.*
 !.env.example
 dist/
+dist-ssr/
 build/
 .vercel/
-"@
+*.log
+Todo-backend/public/temp/*
+!Todo-backend/public/temp/.gitkeep

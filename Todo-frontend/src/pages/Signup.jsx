@@ -1,8 +1,9 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import API from "../api/axios";
 
 export default function Signup() {
+    const navigate = useNavigate();
     const [formData, setFormData] = useState({
         fullName: "",
         email: "",
@@ -29,11 +30,9 @@ export default function Signup() {
             if (avatar) data.append("avatar", avatar);
             if (coverImage) data.append("coverImage", coverImage);
 
-            await API.post("/users/register", data, {
-                headers: { "Content-Type": "multipart/form-data" },
-            });
+            await API.post("/users/register", data);
             alert("Signup successful! Please login.");
-            window.location.href = "/login";
+            navigate("/login");
         } catch (err) {
             const serverMessage =
                 err.response?.data?.message ||
@@ -56,7 +55,7 @@ export default function Signup() {
     return (
         <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 to-indigo-100">
             <div className="bg-white p-8 rounded-2xl shadow-2xl w-full max-w-md">
-                <h2 className="text-3xl font-bold text-center mb-6 text-gray-800">Join Task-Manager</h2>
+                <h2 className="text-3xl font-bold text-center mb-6 text-gray-800">Join TodoFlow</h2>
                 <form onSubmit={handleSignup} className="space-y-4">
                     <div>
                         <label className="block text-sm font-medium text-gray-700">Full Name</label>

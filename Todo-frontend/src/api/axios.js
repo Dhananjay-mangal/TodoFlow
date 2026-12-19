@@ -1,8 +1,8 @@
 import axios from "axios";
 
 const API = axios.create({
-    baseURL: "https://task-manager-d6w9.onrender.com",
-    withCredentials: false,
+    baseURL: import.meta.env.VITE_API_URL || "/api",
+    withCredentials: true,
 });
 
 // Add request interceptor to include token
@@ -21,11 +21,19 @@ API.interceptors.request.use(
 API.interceptors.response.use(
     (response) => response,
     (error) => {
-        if (error.response?.status === 401) {
+        const requestUrl = error.config?.url || "";
+        const isAuthEndpoint =
+            requestUrl.includes("/users/login") ||
+            requestUrl.includes("/users/register") ||
+            requestUrl.includes("/users/logout");
+
+        if (error.response?.status === 401 && !isAuthEndpoint) {
             localStorage.removeItem("accessToken");
             localStorage.removeItem("refreshToken");
             localStorage.removeItem("user");
-            window.location.href = "/login";
+            if (window.location.pathname !== "/login") {
+                window.location.href = "/login";
+            }
         }
         return Promise.reject(error);
     }

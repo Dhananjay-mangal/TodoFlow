@@ -50,7 +50,7 @@ export default function Home() {
             setEditTodo({ title: "", content: "", completed: false });
             fetchTodos();
         } catch (err) {
-            alert("Failed to update todo");
+            alert(err.response?.data?.message || "Failed to update todo");
         }
     };
 
@@ -60,32 +60,22 @@ export default function Home() {
             await API.post(`/todo/deleteTodo/${id}`);
             fetchTodos();
         } catch (err) {
-            alert("Failed to delete todo");
+            alert(err.response?.data?.message || "Failed to delete todo");
         }
     };
 
     const handleSearch = async (e) => {
         e.preventDefault();
         const query = search.trim();
+        if (!query) {
+            fetchTodos();
+            return;
+        }
         setIsSearching(true);
 
         try {
-            const res = await API.get("/todo/getAllTodos");
-            const allTodos = res.data.data || [];
-
-            if (!query) {
-                setTodos(allTodos);
-            } else {
-                const filtered = allTodos.filter((todo) => {
-                    const title = todo.title || "";
-                    const content = todo.content || "";
-                    return (
-                        title.toLowerCase().includes(query.toLowerCase()) ||
-                        content.toLowerCase().includes(query.toLowerCase())
-                    );
-                });
-                setTodos(filtered);
-            }
+            const res = await API.get(`/todo/searchTodo?search=${encodeURIComponent(query)}`);
+            setTodos(res.data.data || []);
         } catch (err) {
             if (err.response?.status === 404) {
                 setTodos([]);
@@ -111,7 +101,7 @@ export default function Home() {
         <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100">
             <div className="container mx-auto px-4 py-8 sm:px-6 lg:px-8 max-w-5xl">
                 <header className="flex justify-between items-center mb-8">
-                    <h1 className="text-4xl font-bold text-gray-800">Task-Manager</h1>
+                    <h1 className="text-4xl font-bold text-gray-800">TodoFlow</h1>
                     <div className="flex items-center space-x-4">
                         <span className="text-gray-600">Welcome, {user?.fullName}</span>
                         <button

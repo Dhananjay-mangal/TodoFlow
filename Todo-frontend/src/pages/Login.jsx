@@ -1,10 +1,11 @@
 import { useState, useContext } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import API from "../api/axios";
 import { AuthContext } from "../context/AuthContext";
 
 export default function Login() {
     const { login } = useContext(AuthContext);
+    const navigate = useNavigate();
     const [identifier, setIdentifier] = useState(""); // email or username
     const [password, setPassword] = useState("");
     const [loading, setLoading] = useState(false);
@@ -16,7 +17,7 @@ export default function Login() {
             const payload = identifier.includes('@') ? { email: identifier, password } : { username: identifier, password };
             const res = await API.post("/users/login", payload);
             login(res.data.data);
-            window.location.href = "/";
+            navigate("/");
         } catch (err) {
             alert(err.response?.data?.message || "Login failed");
         } finally {
@@ -27,7 +28,7 @@ export default function Login() {
     return (
         <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 to-indigo-100">
             <div className="bg-white p-8 rounded-2xl shadow-2xl w-full max-w-md">
-                <h2 className="text-3xl font-bold text-center mb-6 text-gray-800">Welcome to Task-Manager</h2>
+                <h2 className="text-3xl font-bold text-center mb-6 text-gray-800">Welcome to TodoFlow</h2>
                 <form onSubmit={handleLogin} className="space-y-4">
                     <div>
                         <label className="block text-sm font-medium text-gray-700">Email or Username</label>

@@ -1,0 +1,13 @@
+{
+  "name": "todoflow",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Full-stack TodoFlow application (React + Express + MongoDB)",
+  "scripts": {
+    "install-all": "npm install --prefix Todo-backend && npm install --prefix Todo-frontend",
+    "build": "npm install --prefix Todo-backend && npm install --prefix Todo-frontend && npm run build --prefix Todo-frontend",
+    "start": "npm start --prefix Todo-backend",
+    "dev:backend": "npm run dev --prefix Todo-backend",
+    "dev:frontend": "npm run dev --prefix Todo-frontend"
+  }
+}
